@@ -11,6 +11,13 @@ pipeline {
     }
 
     stages {
+        // Récupération du projet depuis le dépôt GitHub
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/elfried96/projet-final-docker-jenkins.git'
+            }
+        }
+
         // Étape 2 : construction de l'image
         stage('Build') {
             steps {
