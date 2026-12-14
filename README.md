@@ -27,7 +27,7 @@ Lancé sans commande, le conteneur reste actif (`tail -f /dev/null`), ce qui per
 
 ## Partie 2 : Jenkins
 
-Job de type Pipeline, configuré en « Pipeline script from SCM » sur ce dépôt (branche `main`, fichier `Jenkinsfile`). Prérequis sur la machine Jenkins :
+Job de type Pipeline dont le script est le `Jenkinsfile` de ce dépôt. Son premier stage, Checkout, clone ce dépôt (branche `main`) dans le dossier de travail de Jenkins ; le job peut aussi être configuré en « Pipeline script from SCM » sur ce dépôt. Prérequis sur la machine Jenkins :
 
 - l'utilisateur `jenkins` appartient au groupe `docker` ;
 - un identifiant Jenkins de type « Username with password », d'ID `dockerhub`, contient le nom d'utilisateur Docker Hub et un jeton d'accès.
